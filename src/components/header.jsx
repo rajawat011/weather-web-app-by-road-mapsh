@@ -5,7 +5,7 @@ import DataContext from "../App.jsx"
 
 export default function Header() {
 
-    const {data} = useContext(DataContext)
+   
     return (
         <header>
             <img src='public\location.jpg' width="30px"/>
