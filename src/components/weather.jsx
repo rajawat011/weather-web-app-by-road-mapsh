@@ -1,9 +1,8 @@
 
-import { useContext } from "react"
-import DataContext from "../App.jsx"
 
-export default function Weather() {
-    // const {data} = useContext(DataContext)
+
+
+export default function Weather( {data}) {
     return (
          <section className='data'>
 

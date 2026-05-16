@@ -1,43 +1,78 @@
-import { useEffect, useState, createContext } from 'react'
+import { useEffect, useState, } from 'react'
 import './App.css'
 
 import Header from './components/header'
 import Weather from './components/weather'
 
-const DataContext = createContext()
-
 function App() {
 
-  const apiKey = "UJ4CGGCY8HDXTQ734SJFXBV4G"
-  console.log(apiKey)
   const [data, setData] = useState(null)
+  const [location ,setLocation] = useState({lat: null, lon: null})
+
+
+  const date = new Date()
+  const yesterday = new Date()
+  const tommarow = new Date()
+  yesterday.setDate(date.getDate()-1)
+  tommarow.setDate(date.getDate()+1)
+  const yesterdayStr = yesterday.toISOString().split('T')[0]
+  const tommarowStr = tommarow.toISOString().split('T')[0]
+
+
+  function currentLocation () {
+    navigator.geolocation.getCurrentPosition(async (position) => {
+      const latitude = await position.coords.latitude
+      const longitude = await position.coords.longitude
+      setLocation({
+        lat: latitude,
+        lon: longitude
+      })
+    })
+    
+  }
+
+  currentLocation()
+
 
   useEffect(()=>{
-    const feactData = async () => {
-      const response = await fetch(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/Bahadurgarh,India/2026-5-13/2026-5-15?key=${apiKey}&elements=temp,windspeed,conditions,humidity`)
-      const data = await response.json();
-      setData(data)
+
+    console.log(location)
+
+    const apiKey = "UJ4CGGCY8HDXTQ734SJFXBV4G"
+    const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/28.6938,76.9327/${yesterdayStr}/${tommarowStr}?key=${apiKey}&include=current&elements=windspeed,humidity,temp,conditions`
+
+    const fetchData = async () => {
+
+      try {
+
+        
+        const response = await fetch(url)
+        const result = await response.json();
+        console.log(result)
+        setData(result)
+
+      }catch (err) {
+        console.error("fecthing error", err)
+      }
+      
     }
-    feactData()
+    fetchData()
 
   },[])
 
-
-  console.log(data)
   return (
 
-    <DataContext.Provider value={data} >
+    
       <main>
      
         <Header data={data}/>
-        <Weather />
+        <Weather data={data} />
       </main>
-    </DataContext.Provider>
   
   )
 
 }
 
-export {DataContext}
+
 
 export default App
