@@ -1,16 +1,13 @@
 
 
-import { createContext, useContext } from "react"
-import DataContext from "../App.jsx"
 
-export default function Header() {
+export default function Header ({data, date}) {
 
-   
     return (
         <header>
-            <img src='public\location.jpg' width="30px"/>
-            <input type='text' placeholder='Brooklyn, NewYork, USA' name='location'/>
-            <button>Search</button>
+            <img src='public\location.jpg' width="25px"/>
+            <p className="address">{data?.resolvedAddress}</p>
+            <p className="date">( {date} )</p>
         </header>
     )
 }
